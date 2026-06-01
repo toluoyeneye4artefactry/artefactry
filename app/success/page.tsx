@@ -2,18 +2,17 @@ import { Stripe } from "stripe";
 import Link from "next/link";
 
 interface SuccessPageProps {
-  searchParams: {
+  searchParams: Promise<{
     session_id?: string;
     [key: string]: string | string[] | undefined;
-  };
+  }>;
 }
 
-export default async function SuccessPage({
-  searchParams,
-}: SuccessPageProps) {
+export default async function SuccessPage(props: SuccessPageProps) {
+  // ⭐ FIX: unwrap the Promise
+  const searchParams = await props.searchParams;
   const sessionId = searchParams.session_id;
 
-  // ❗ FIX: remove apiVersion — Stripe types no longer allow overriding it
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
   const session = sessionId

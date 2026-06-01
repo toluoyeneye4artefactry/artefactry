@@ -2,7 +2,7 @@
 
 export default function BuyButton({ slug }: { slug: string }) {
   async function startCheckout() {
-    const res = await fetch(`/api/checkout?template_id=${slug}`);
+    const res = await fetch(`/api/checkout?template=${slug}`);
     const data = await res.json();
 
     if (data.url) {
